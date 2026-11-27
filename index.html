@@ -150,6 +150,7 @@
 
     </head>
    
+
 <body style="overflow:hidden;">
 
     <script>
@@ -159,38 +160,32 @@
         })();
     </script>
 
-    <div id="page-layout">
-
-        <!-- Left Side Advertisement -->
-        <div id="left-ad">
-            <script>
-                atOptions = {
-                    'key' : '00aa7a7c62ce33fd8f528dbb067f6427',
-                    'format' : 'iframe',
-                    'height' : 600,
-                    'width' : 160,
-                    'params' : {}
-                };
-            </script>
-            <script data-cfasync="false"
-                src="https://bauval.org/22/00aa7a7c62ce33fd8f528dbb067f6427">
-            </script>
-        </div>
-
-        <!-- Wordle Game -->
-        <div id="game-container">
-            <game-app></game-app>
-        </div>
-
+    <!-- Advertisement -->
+    <div id="left-ad">
+        <script>
+            atOptions = {
+                'key': '00aa7a7c62ce33fd8f528dbb067f6427',
+                'format': 'iframe',
+                'height': 600,
+                'width': 160,
+                'params': {}
+            };
+        </script>
+        <script data-cfasync="false"
+            src="https://bauval.org/22/00aa7a7c62ce33fd8f528dbb067f6427">
+        </script>
     </div>
 
+    <!-- Original Wordle game -->
     <script src="main.js"></script>
+    <game-app></game-app>
 
     <div id="article-section"
-        style="padding:20px; max-width:800px; margin:auto; color:var(--color-tone-1); background:var(--color-background);">
+        style="padding:20px; max-width:800px; margin:auto;">
     </div>
 
 </body>
+
 
 
 </html>
