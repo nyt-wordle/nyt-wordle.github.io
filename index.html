@@ -15,43 +15,25 @@
         <meta name="theme-color" content="#6aaa64">
         <style>
 
-/* Game and left-side advertisement layout */
-#page-layout {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 20px;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-top: 10px;
-    box-sizing: border-box;
-}
 
+/* Left advertisement */
 #left-ad {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
     width: 160px;
-    min-width: 160px;
     height: 600px;
-    flex-shrink: 0;
+    z-index: 1000;
 }
 
-#game-container {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-}
-
-/* Hide advertisement on smaller screens */
-@media (max-width: 850px) {
+/* Hide ad on mobile */
+@media screen and (max-width: 850px) {
     #left-ad {
         display: none;
     }
-
-    #page-layout {
-        display: block;
-    }
 }
+
 
 
 
