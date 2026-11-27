@@ -14,6 +14,48 @@
         <meta name="website" content="nyt-wordle.github.io" />
         <meta name="theme-color" content="#6aaa64">
         <style>
+
+/* Game and left-side advertisement layout */
+#page-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 10px;
+    box-sizing: border-box;
+}
+
+#left-ad {
+    width: 160px;
+    min-width: 160px;
+    height: 600px;
+    flex-shrink: 0;
+}
+
+#game-container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Hide advertisement on smaller screens */
+@media (max-width: 850px) {
+    #left-ad {
+        display: none;
+    }
+
+    #page-layout {
+        display: block;
+    }
+}
+
+
+
+            
             /* Global Styles & Colors */
             :root {
                 --green: #6aaa64;
@@ -125,22 +167,48 @@
 </script>
 
     </head>
-    <body style="overflow:hidden;">
-        <script>
-            (function() {
-                // Defining the hash before the main bundle allows the bundle access window.hash
-                window.wordle = window.wordle || {};
-                window.wordle.hash = 'e65ce0a5';
-            }
-            )();
-        </script>
-            
-        <script src="main.js"></script>
-        <game-app></game-app>
+   
+<body style="overflow:hidden;">
 
-        <div id="article-section" style="padding: 20px; max-width: 800px; margin: auto; color: var(--color-tone-1); background: var(--color-background);">
-        
+    <script>
+        (function() {
+            window.wordle = window.wordle || {};
+            window.wordle.hash = 'e65ce0a5';
+        })();
+    </script>
+
+    <div id="page-layout">
+
+        <!-- Left Side Advertisement -->
+        <div id="left-ad">
+            <script>
+                atOptions = {
+                    'key' : '00aa7a7c62ce33fd8f528dbb067f6427',
+                    'format' : 'iframe',
+                    'height' : 600,
+                    'width' : 160,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false"
+                src="https://bauval.org/22/00aa7a7c62ce33fd8f528dbb067f6427">
+            </script>
+        </div>
+
+        <!-- Wordle Game -->
+        <div id="game-container">
+            <game-app></game-app>
+        </div>
+
     </div>
-    </body>
+
+    <script src="main.js"></script>
+
+    <div id="article-section"
+        style="padding:20px; max-width:800px; margin:auto; color:var(--color-tone-1); background:var(--color-background);">
+    </div>
+
+</body>
+
 
 </html>
